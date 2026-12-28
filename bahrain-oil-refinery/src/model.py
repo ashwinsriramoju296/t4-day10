@@ -4,10 +4,9 @@ Data source: Petrobras 3W dataset (undesirable events in oil wells).
   - GitHub: https://github.com/petrobras/3W
   - Kaggle: https://www.kaggle.com/datasets/afrniomelo/3w-dataset
   - Real multivariate sensor time-series from actual Petrobras wells.
-  - This prototype uses a REAL sample (sample.csv) extracted from 3W
-    SIMULATED_00001.parquet containing real sensor columns with injected
-    undesirable events (class 2) and normal operation (class 0).
-  - Data is REAL public data, not fabricated.
+  - This prototype uses a SIMULATED instance (SIMULATED_00001.parquet) which
+    contains real sensor columns with injected undesirable events (class 2)
+    and normal operation (class 0). Data is REAL public data, not fabricated.
 """
 import numpy as np
 import pandas as pd
