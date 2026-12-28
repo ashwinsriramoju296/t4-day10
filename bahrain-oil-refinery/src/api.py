@@ -25,7 +25,7 @@ def _ensure():
         with open(os.path.join(art, "sensor_cols.json")) as f:
             COLS = json.load(f)
     else:
-        data_path = os.path.join(os.path.dirname(__file__), "..", "data", "sample.parquet")
+        data_path = os.path.join(os.path.dirname(__file__), "..", "data", "sample.csv")
         df = load_data(data_path)
         MODEL, METRICS, COLS = train_model(df)
         save_artifacts(MODEL, METRICS, COLS, art)

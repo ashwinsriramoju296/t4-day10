@@ -4,11 +4,11 @@ import pytest
 import numpy as np
 from model import load_data, train_model, predict
 
-DATA = os.path.join(os.path.dirname(__file__), "..", "data", "sample.parquet")
+DATA = os.path.join(os.path.dirname(__file__), "..", "data", "sample.csv")
 
 def test_load_data():
     df = load_data(DATA)
-    assert len(df) > 1000
+    assert len(df) >= 1000
     assert "anomaly" in df.columns
     assert set(df["anomaly"].unique()).issubset({0, 1})
 

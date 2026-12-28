@@ -4,9 +4,10 @@ Data source: Petrobras 3W dataset (undesirable events in oil wells).
   - GitHub: https://github.com/petrobras/3W
   - Kaggle: https://www.kaggle.com/datasets/afrniomelo/3w-dataset
   - Real multivariate sensor time-series from actual Petrobras wells.
-  - This prototype uses a SIMULATED instance (SIMULATED_00001.parquet) which
-    contains real sensor columns with injected undesirable events (class 2)
-    and normal operation (class 0). Data is REAL public data, not fabricated.
+  - This prototype uses a REAL sample (sample.csv) extracted from 3W
+    SIMULATED_00001.parquet containing real sensor columns with injected
+    undesirable events (class 2) and normal operation (class 0).
+  - Data is REAL public data, not fabricated.
 """
 import numpy as np
 import pandas as pd
@@ -19,7 +20,10 @@ SEED = 42
 SENSOR_COLS = ["P-PDG", "P-TPT", "T-TPT", "P-MON-CKP", "T-JUS-CKP"]
 
 def load_data(path: str) -> pd.DataFrame:
-    df = pd.read_parquet(path)
+    if path.endswith(".csv"):
+        df = pd.read_csv(path)
+    else:
+        df = pd.read_parquet(path)
     df = df[SENSOR_COLS + ["class"]].copy()
     df = df.dropna(subset=SENSOR_COLS)
     # binary label: 0=normal, 1=anomaly (class != 0 and != 102 transition)
@@ -64,7 +68,7 @@ def predict(model, cols, readings: dict):
     return {"anomaly": is_anomaly, "anomaly_score": round(float(-score), 4)}
 
 if __name__ == "__main__":
-    df = load_data(os.path.join(os.path.dirname(__file__), "..", "data", "sample.parquet"))
+    df = load_data(os.path.join(os.path.dirname(__file__), "..", "data", "sample.csv"))
     model, metrics, cols = train_model(df)
     print("Metrics:", json.dumps(metrics, indent=2))
     save_artifacts(model, metrics, cols, "artifacts")
